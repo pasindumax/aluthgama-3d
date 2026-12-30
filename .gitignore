@@ -1,0 +1,5 @@
+.DS_Store
+._*
+__pycache__/
+# downloaded map data, needed only to rebuild the map
+tools/raw/
