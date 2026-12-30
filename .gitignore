@@ -3,3 +3,5 @@
 __pycache__/
 # downloaded map data, needed only to rebuild the map
 tools/raw/
+# pictures and text for the Facebook post, kept on this computer
+facebook/
