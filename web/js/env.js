@@ -24,11 +24,11 @@ export function initSky(scene, renderer) {
       #include <colorspace_fragment>
       }` }));
   dome.frustumCulled = false; dome.renderOrder = -10; scene.add(dome);
-  const sun = new THREE.DirectionalLight(0xffffff, 3), hemi = new THREE.HemisphereLight(0xffffff, 0x8a7a5a, .5); sun.castShadow = true; const sz = G.quality > 1 ? 4096 : 2048; sun.shadow.mapSize.set(sz, sz); const R = G.quality > 1 ? 95 : 70; Object.assign(sun.shadow.camera, { left: -R, right: R, top: R, bottom: -R, near: 1, far: 620 }); sun.shadow.bias = -.0004; sun.shadow.normalBias = .06; sun.shadow.intensity = .92;
+  const sun = new THREE.DirectionalLight(0xffffff, 3), hemi = new THREE.HemisphereLight(0xffffff, 0x8a7a5a, .5); sun.castShadow = true; const sz = G.quality > 1 ? 3072 : 2048; sun.shadow.mapSize.set(sz, sz); const R = G.quality > 1 ? 80 : 64; Object.assign(sun.shadow.camera, { left: -R, right: R, top: R, bottom: -R, near: 1, far: 620 }); sun.shadow.bias = -.0004; sun.shadow.normalBias = .06; sun.shadow.intensity = .92;
   scene.add(sun, sun.target, hemi); scene.fog = new THREE.FogExp2(0xffffff, .00042);
   const pm = new THREE.PMREMGenerator(renderer), es = new THREE.Scene(), ed = new THREE.Mesh(dome.geometry, new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: SKY, vertexShader: 'varying vec3 d; void main(){ d=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position*50.,1.); }', fragmentShader: `varying vec3 d; ${SKYFN} void main(){ vec3 v=normalize(d); vec3 c=skyCol(v); c=mix(c,hor*vec3(.42,.44,.32),smoothstep(.03,-.12,v.y)); gl_FragColor=vec4(c,1.); }` })); es.add(ed);
   let rt = null, last = 99;
-  const api = { sun, hemi, dome, hour: 8.6, speed: 1 / 100, set(h) { api.hour = h; last = 99; },
+  const api = { sun, hemi, dome, shadow(k) { const n = Math.round(sz * k / 256) * 256, c = sun.shadow.camera, r = R * (.45 + .55 * k); if (n === sun.shadow.mapSize.x) return; sun.shadow.mapSize.set(n, n); c.left = c.bottom = -r; c.right = c.top = r; c.updateProjectionMatrix(); sun.shadow.map?.dispose(); sun.shadow.map = null; }, hour: 8.6, speed: 1 / 100, set(h) { api.hour = h; last = 99; },
     update(dt, focus) {
       api.hour = (api.hour + dt * api.speed) % 24; const a = (api.hour - 6) / 12 * Math.PI, y = Math.sin(a), sv = SKY.sun.value; let i = 0; while (i < KEY.length - 2 && y > KEY[i + 1][0]) i++; const A = KEY[i], B = KEY[i + 1], t = clamp((y - A[0]) / (B[0] - A[0]), 0, 1);
       const day = y > -.09; if (day) sv.set(Math.cos(a), Math.max(.02, y * .9), .38 + .1 * y).normalize(); else sv.set(-Math.cos(a) * .8, Math.max(.25, -y * .8), .4).normalize();
@@ -36,7 +36,7 @@ export function initSky(scene, renderer) {
       G.night = 1 - ss(-.12, .10, y); G.nightU.value = G.night; const pw = lerp(A[4], B[4], t), fade = day ? ss(-.09, .05, y) : ss(-.09, -.16, y);
       sun.color.copy(ca.set(A[3]).lerp(cb.set(B[3]), t)); sun.intensity = pw * lerp(.25, 1, fade); scene.fog.color.copy(SKY.hor.value).lerp(SKY.top.value, .16); hemi.intensity = lerp(1.15, .5, 1 - G.night); { const c = SKY.hor.value, m = c.r * .3 + c.g * .5 + c.b * .2; hemi.color.setRGB(lerp(c.r, m, .55) * 1.03, lerp(c.g, m, .55), lerp(c.b, m, .55) * .93); if (G.night > .5) hemi.color.lerp(cb.set(0x3a4870), (G.night - .5) * 2); } G.dayLight = 1 - G.night;
       const R2 = sun.shadow.camera.right * 2 / sun.shadow.mapSize.x; ca.set(0); const f = focus, l = new THREE.Matrix4().lookAt(sv, new THREE.Vector3(), new THREE.Vector3(0, 1, 0)), inv = l.clone().invert(), q = f.clone().applyMatrix4(inv); q.x = Math.round(q.x / R2) * R2; q.y = Math.round(q.y / R2) * R2; q.applyMatrix4(l); sun.target.position.copy(q); sun.position.copy(q).addScaledVector(sv, 300);
-      if (Math.abs(api.hour - last) > .25) { last = api.hour; const n = pm.fromScene(es, .02, .1, 100); scene.environment = n.texture; if (rt) rt.dispose(); rt = n; } scene.environmentIntensity = lerp(A[5], B[5], t) * lerp(.52, 1.9, G.night);
+      if (Math.abs(api.hour - last) > .4) { last = api.hour; const n = pm.fromScene(es, .02, .1, 100); scene.environment = n.texture; if (rt) rt.dispose(); rt = n; } scene.environmentIntensity = lerp(A[5], B[5], t) * lerp(.52, 1.9, G.night);
     } }; return api;
 }
 
@@ -130,5 +130,5 @@ export function initWater(scene) {
 #include <tonemapping_fragment>
       #include <colorspace_fragment>
       }` })); m.renderOrder = 6; m.frustumCulled = false; scene.add(m);
-  return { update(p) { m.position.set(Math.round(p.x / 100) * 100, 0, Math.round(p.z / 100) * 100); U.dayL.value = lerp(.05, 1, 1 - G.night) * clamp(SKY.sun.value.y * 2.2 + .35, .35, 1); U.fogD.value = scene.fog.density; } };
+  return { moves: [m], update(p) { m.position.set(Math.round(p.x / 100) * 100, 0, Math.round(p.z / 100) * 100); U.dayL.value = lerp(.05, 1, 1 - G.night) * clamp(SKY.sun.value.y * 2.2 + .35, .35, 1); U.fogD.value = scene.fog.density; } };
 }

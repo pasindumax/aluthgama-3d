@@ -5,6 +5,7 @@ import { INFO } from './info.js';
 import { nearRoad, sample } from './graph.js';
 import { $, ICON, findRoute } from './ui.js';
 import { palette } from './people.js';
+import { JOB as SAY } from './lines.js';
 
 export const LIST = [
   { id: 'hire', mode: 'tuk', si: 'ත්‍රීවීල් හයර්', en: 'Tuk-tuk hires', d: 'මගියෝ 4 දෙනෙක් යන තැන්වලට ඇරලවන්න. ඉක්මනට, හැප්පෙන්නේ නැතුව ගියොත් ටිප් එකකුත් හම්බෙනවා.', e: 'Take 4 passengers where they want to go. Quick and smooth rides earn a tip.' },
@@ -50,10 +51,10 @@ export function initMissions(scene, { P, U, map, people, train, audio, sky, mode
       const n = 4, st = site('station'); let got = 0, max = 0; sky.set(8.4); let w = pick(st, 60, 420); yield* ready(st, w);
       for (let i = 1; i <= n; i++) {
         const h = person(w, KIND[Math.random() * KIND.length | 0]); aim(w, { r: 4.5 }); while (!there(w, 9)) { say(`මගියා ගන්න: ${w.si} ළඟ`, `Pick up the passenger near ${w.en}`, [[`හයර් ${i}/${n}`], [rs(got), 'g']]); yield; }
-        drop(h); audio.chime(); const d = pick(P, 450, 1700), fare = Math.round((100 + d.L * .13) / 10) * 10, lim = d.L / 8 + 24; let t = lim, cut = 0; U.toast(`“${d.si} ළඟට යමු.”<br><small>“To ${d.en}, please.”</small>`, 4); aim(d, { r: 4.5 });
-        while (!there(d, 9)) { t -= clock(yield); if (bump()) { cut += 30; U.toast('“අයියෝ, හිමින් යන්න!”<br><small>“Careful, please!”</small>', 2.5); } say(`${d.si} ළඟට`, `To ${d.en}`, [[t > 0 ? mmss(t) : 'පරක්කුයි', t < 15 ? 'r' : ''], [`ගාස්තුව ${rs(fare)}`], [rs(got), 'g'], ...TRAIN()]); }
+        drop(h); audio.chime(); const d = pick(P, 450, 1700), fare = Math.round((100 + d.L * .13) / 10) * 10, lim = d.L / 8 + 24; let t = lim, cut = 0; U.voice(h.kind, SAY.go); U.toast(`“${d.si} ළඟට යමු.”<br><small>“To ${d.en}, please.”</small>`, 4); aim(d, { r: 4.5 });
+        while (!there(d, 9)) { t -= clock(yield); if (bump()) { cut += 30; U.voice(h.kind, SAY.slow); U.toast('“අයියෝ, හිමින් යන්න!”<br><small>“Careful, please!”</small>', 2.5); } say(`${d.si} ළඟට`, `To ${d.en}`, [[t > 0 ? mmss(t) : 'පරක්කුයි', t < 15 ? 'r' : ''], [`ගාස්තුව ${rs(fare)}`], [rs(got), 'g'], ...TRAIN()]); }
         const tip = t > lim * .2 && !cut ? Math.round(fare * .25 / 10) * 10 : 0, pay = Math.max(50, (t > 0 ? fare : fare * .6) + tip - cut); got += pay; max += fare * 1.25; audio.chime(); const out = person({ ...d }, h.kind, { pal: h.pal, s: h.s }); setTimeout(() => drop(out), 14000);
-        U.toast(tip ? `“බොහොම ස්තූතියි, ඉතුරු සල්ලි තියාගන්න!” ${rs(pay)}<br><small>“Thank you, keep the change!”</small>` : `${rs(pay)}<br><small>${t > 0 ? '“Thank you.”' : '“You are late.”'}</small>`, 3.5); if (i < n) { w = pick(P, 90, 500); yield* wait(.6); }
+        U.voice(h.kind, tip ? SAY.keep : t > 0 ? SAY.thanks : SAY.late); U.toast(tip ? `“බොහොම ස්තූතියි, ඉතුරු සල්ලි තියාගන්න!” ${rs(pay)}<br><small>“Thank you, keep the change!”</small>` : `${rs(pay)}<br><small>${t > 0 ? '“Thank you.”' : '“You are late.”'}</small>`, 3.5); if (i < n) { w = pick(P, 90, 500); yield* wait(.6); }
       }
       const k = got / max; return { stars: k > .88 ? 3 : k > .64 ? 2 : 1, money: got, text: [`මගියෝ ${n} දෙනාම ඇරලුවා`, `All ${n} passengers delivered`] };
     },
@@ -61,7 +62,7 @@ export function initMissions(scene, { P, U, map, people, train, audio, sky, mode
       const n = 5, st = site('singharaja'); let got = 0; sky.set(12.2); let d = pick(st, 350, 1100), t = d.L / 9 + 32; yield* ready(st, d); yield* go();
       for (let i = 1; i <= n; i++) {
         const h = person(d, KIND[Math.random() * KIND.length | 0]); aim(d, { r: 4.5 }); while (!there(d, 9)) { t -= clock(yield); if (t <= 0) return { stars: 0, money: got, text: [`වෙලාව ඉවරයි. පාර්සල් ${i - 1}/${n}`, `Out of time, ${i - 1} of ${n} delivered`] }; say(`${d.si} ළඟට කෑම පාර්සල් එක`, `A parcel for ${d.en}`, [[mmss(t), t < 12 ? 'r' : ''], [`පාර්සල් ${i}/${n}`], [rs(got), 'g'], ...TRAIN()]); }
-        got += 180; audio.chime(); setTimeout(() => drop(h), 9000); if (i < n) { d = pick(P, 350, 1100); const add = d.L / 10.5 + 13; t += add; U.toast(`“බොහොම ස්තූතියි!” +${Math.round(add)}s<br><small>“Thank you very much!”</small>`, 2.5); }
+        got += 180; audio.chime(); setTimeout(() => drop(h), 9000); if (i < n) { d = pick(P, 350, 1100); const add = d.L / 10.5 + 13; t += add; U.voice(h.kind, SAY.thanks); U.toast(`“බොහොම ස්තූතියි!” +${Math.round(add)}s<br><small>“Thank you very much!”</small>`, 2.5); }
       }
       const extra = Math.round(t) * 5; return { stars: t > 110 ? 3 : t > 45 ? 2 : 1, money: got + extra, text: [`පාර්සල් 5ම දුන්නා, තව තත්පර ${t | 0}ක් ඉතුරුයි`, `All 5 delivered with ${t | 0} s to spare`] };
     },
@@ -78,7 +79,7 @@ export function initMissions(scene, { P, U, map, people, train, audio, sky, mode
     *school() {
       const a = site('station'), b = site('zahira'), n = 4; sky.set(6.9); const r = findRoute(a.x, a.z, b.x, b.z), L = len(r), kids = [.16, .36, .55, .74].map((k, i) => { const q = along(r, L * k), o = road(q.x, q.z, 12) || { ...q, w: 5 }; return { ...o, side: o.dx * q.dx + o.dz * q.dz > 0 ? -1 : 1, h: null, girl: i % 2 }; });
       yield* ready(a, kids[0]); for (const k of kids) k.h = person(k, k.girl ? 'dress' : 'shirt', { s: .76 + Math.random() * .06, pal: palette(k.girl ? 'dress' : 'shirt', true) }); let t = L / 7.2 + 62, calm = 100; const LIM = 40.5 / 3.6; let warn = 0;
-      const tick = function* (to, si, en, i) { while (!there(to, 9)) { const dt = yield; t -= clock(dt); if (Math.abs(P.v) > LIM) { calm -= 7 * dt; if (G.t > warn) { warn = G.t + 4; U.toast('වේගය වැඩියි! 40ට අඩුවෙන් යන්න.<br><small>Too fast, stay under 40.</small>', 2); } } if (bump()) { calm -= 14; U.toast('“අම්මෝ!”<br><small>The children got a fright. Careful.</small>', 2); } if (t <= 0 || calm <= 0) return false; say(si, en, [[mmss(t), t < 20 ? 'r' : ''], [`ළමයි ${i}/${n}`], [`ආරක්ෂාව ${Math.round(calm)}%`, calm < 50 ? 'r' : 'g'], ...TRAIN()]); } return true; };
+      const tick = function* (to, si, en, i) { while (!there(to, 9)) { const dt = yield; t -= clock(dt); if (Math.abs(P.v) > LIM) { calm -= 7 * dt; if (G.t > warn) { warn = G.t + 4; U.toast('වේගය වැඩියි! 40ට අඩුවෙන් යන්න.<br><small>Too fast, stay under 40.</small>', 2); } } if (bump()) { calm -= 14; U.voice('dress', SAY.oh); U.toast('“අම්මෝ!”<br><small>The children got a fright. Careful.</small>', 2); } if (t <= 0 || calm <= 0) return false; say(si, en, [[mmss(t), t < 20 ? 'r' : ''], [`ළමයි ${i}/${n}`], [`ආරක්ෂාව ${Math.round(calm)}%`, calm < 50 ? 'r' : 'g'], ...TRAIN()]); } return true; };
       const lost = () => ({ stars: 0, money: 0, text: t <= 0 ? ['ස්කෝල බෙල් එක ගැහුවා. ආයෙත් බලමු!', 'The school bell has rung. Try again!'] : ['ළමයි බය වුණා. හිමින් යමු!', 'The children were scared. Slower next time!'] });
       for (let i = 0; i < n; i++) { aim(kids[i], { r: 4.5 }); if (!(yield* tick(kids[i], 'ළමයා ගන්න', 'Pick up the next child', i))) return lost(); drop(kids[i].h); audio.chime(); }
       aim(b, { r: 5 }); if (!(yield* tick(b, `${b.si}ට`, `To ${b.en}`, n))) return lost(); return { stars: calm > 88 ? 3 : calm > 62 ? 2 : 1, money: 300 + Math.round(calm) * 5, text: [`ළමයි 4 දෙනාම වෙලාවට ගියා. ආරක්ෂාව ${Math.round(calm)}%`, `All 4 children on time, ${Math.round(calm)}% safe`] };
