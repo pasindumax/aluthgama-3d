@@ -205,8 +205,72 @@ Lasi travels = Lasi Travels
 OMAR VILLA = Omar Villa
 Banco villa = Banco Villa
 Bentotta = Bentota Bar
+IShopMaster = iShopMaster
+Master eats = Master Eats
+Azmaara Spa Bentota B.Hotel = Azmaara Spa
+Booking Ceylon (PVT) Ltd = Booking Ceylon
+SLON Travels Sri Lanka = SLON Travels
+BuddyBerlin Beruwala = BuddyBerlin
+Lavender Bridal and Groom's = Lavender Bridal & Groom's
+Farshad Gems and Jewellery = Farshad Gems & Jewellery
+Thejaka Travels and Rent a Car = Thejaka Travels & Rent a Car
+Rockery Villa Ayurveda bentota = Rockery Villa Ayurveda
+Ayubowan Swiss Lanka Bungalow Resort = Ayubowan Swiss Lanka Resort
+Sanda eliya Resort = Sanda Eliya Resort
+Paradise Garden Beruwala = Paradise Garden
+Golden Peacock Resort PVT = Golden Peacock Resort
+Ranra Tea Bentota = Ranra Tea
+Villa Riverplace, Hettimulla = Villa Riverplace
+MIRAI Japanese Language Institute = Mirai Japanese Language Institute
 The Ben Pet animal clinic and surgeries = The Ben Pet Animal Clinic
 """
+# names below the usual trust level, or with a pin 9 to 16 m beside the only building there: each one read by hand on 2026-12-31 (address and place agree)
+ADD = set("""
+IShopMaster
+Srilight Travel
+Master eats
+Thejaka Travels and Rent a Car
+Rashika Flowers
+JK Villa
+Zone Venture Software Solution
+Telma Studio
+Fernando Lotteries
+Elegant Cakes
+Olivia Bridal Store
+Farshad Gems and Jewellery
+CTC Bungalow
+Tattoo Shop Lakmal
+Anveela
+Rita Furniture
+Azmaara Spa Bentota B.Hotel
+SF Diecast
+Majeed Sons Enterprises
+Lavender Bridal and Groom's
+Ikrams Gems
+Science Lab Institute
+Coconut Roti
+Booking Ceylon (PVT) Ltd
+SLON Travels Sri Lanka
+Print Cafe
+BuddyBerlin Beruwala
+Zeus Holidays
+Plush N Lush
+Rockery Villa Ayurveda bentota
+Ayubowan Swiss Lanka Bungalow Resort
+Sagarika Beach Hotel
+Sanda eliya Resort
+Paradise Garden Beruwala
+Chamudu Villa
+Golden Peacock Resort PVT
+Ranra Tea Bentota
+Villa Riverplace, Hettimulla
+Tweenbay Pizza
+MIRAI Japanese Language Institute
+Sriyan Boutique Villa
+The Catamaran Beach Restaurant
+Sriyan Jewellers
+Kalana Shopping Center
+""".strip().split('\n'))
 MOVE = {n: 148323209 for n in ('RoofVo Restaurant & Lounge Bar', 'Hometown Brands Warehouse', 'Nebula Supermarket', 'Thumbelina apartments')}   # address 88 Mathugama Road = the Nebula building
 SKIPCAT = {'religious_organization', 'geographic_entities', 'beach', 'historic_site', 'river', 'information', 'train_station', 'lighthouse', 'animal_attraction', 'bus_station', 'fuel', 'gas_station', 'marketplace_'}
 SI = {'Bank of Ceylon': 'ලංකා බැංකුව', "People's Bank": 'මහජන බැංකුව', 'National Savings Bank': 'ජාතික ඉතිරිකිරීමේ බැංකුව', 'Commercial Bank of Ceylon': 'කොමර්ෂල් බැංකුව', 'Sampath Bank': 'සම්පත් බැංකුව', 'Aluthgama Police Station': 'පොලිසිය · අලුත්ගම', 'Bentota Police': 'පොලිසිය · බෙන්තොට',

@@ -75,6 +75,22 @@ svg{display:block}
 #toast{position:absolute;left:50%;top:calc(76px + var(--pt));transform:translateX(-50%);background:rgba(36,17,13,.86);color:var(--cream);border-radius:10px;padding:8px 18px;text-align:center;max-width:88vw;font-size:15px}
 .say{position:absolute;left:0;top:0;max-width:240px;background:#fff;border-radius:12px;padding:6px 12px 7px;font-size:14px;line-height:1.45;will-change:transform}
 .say::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-top-color:#fff;border-bottom:0}
+/* missions */
+#top #jobb{background:var(--gold)}
+#job{position:absolute;left:50%;top:calc(14px + var(--pt));transform:translateX(-50%);width:min(400px,calc(100vw - 32px));padding:10px 46px 11px 16px;background:var(--ink);color:var(--cream)}
+#job b{display:block;font-size:18px;line-height:1.35}#job small{display:block;font-size:13px;line-height:1.35;color:#e9d3ae}
+#job div{display:flex;flex-wrap:wrap;gap:5px 6px;margin-top:7px}#job span{background:rgba(255,244,220,.16);border-radius:6px;padding:1px 9px;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}#job span.g{background:var(--gold);color:var(--ink)}#job span.r{background:#c9202c}
+#job button{position:absolute;right:2px;top:2px;font-size:24px;line-height:1;color:var(--cream)}
+#count{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font-size:120px;font-weight:800;line-height:1.1;color:var(--gold);text-shadow:0 5px 0 rgba(36,17,13,.7)}
+.jobon #toast{top:calc(152px + var(--pt))}
+#jobs{position:fixed;inset:0;overflow:auto;background:var(--red);color:var(--cream);padding:calc(22px + var(--pt)) calc(5vw + var(--pr)) calc(32px + var(--pb)) calc(5vw + var(--pl))}
+#jobs header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 16px;max-width:1080px;margin:0 auto 14px}#jobs header h2{font-size:34px;line-height:1.3}#jobs header p{grid-column:1;font-size:17px}#jobs header p b{color:var(--gold);font-size:20px}#jobs header button{grid-area:1/2/3/3;background:var(--ink);font-weight:800}
+#jobs ul{list-style:none;margin:0 auto;padding:0;max-width:1080px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:12px}
+#jobs li{background:var(--cream);color:var(--ink);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:4px 14px;align-items:start}#jobs li:last-child:nth-child(odd){grid-column:1/-1}
+#jobs .ic{color:var(--red);padding-top:4px}#jobs h3{font-size:20px;line-height:1.3;color:var(--red)}#jobs li p{font-size:15px;line-height:1.5;margin-top:4px}#jobs .en{color:#5d463d;font-size:14px}
+#jobs .go{text-align:center;display:grid;gap:4px;justify-items:center}#jobs .go i,#jobs .big{font-style:normal;color:#b36b00;font-size:20px;letter-spacing:1px;line-height:1.3}#jobs .go button,#jobs .bt button{background:var(--gold);font-weight:800;line-height:1.25}#jobs .go button small,#jobs .bt button small{display:block;font-weight:500}
+#jobs.small{inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);width:min(480px,calc(100vw - 24px));max-height:calc(100vh - 24px);background:var(--cream);color:var(--ink);border-radius:14px;padding:24px 22px 20px;text-align:center;box-shadow:0 8px 0 rgba(36,17,13,.35)}
+#jobs .res h2{color:var(--red);font-size:26px;line-height:1.3}#jobs .big{display:block;font-size:52px;line-height:1.25}#jobs .res p{font-size:18px;margin-top:4px}#jobs .res .en{font-size:15px}#jobs .res .money{font-size:28px;font-weight:800;color:#0c6b3c;margin-top:8px}#jobs .bt{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}#jobs .bt button:first-child{background:var(--red);color:var(--cream)}
 /* talk */
 #talk{position:fixed;left:50%;bottom:calc(20px + var(--pb));transform:translateX(-50%);width:min(620px,calc(100vw - 24px));padding:16px 20px 14px}
 #talk h3{color:var(--red);font-size:18px}#talk p{font-size:18px;line-height:1.55;margin-top:2px}#talk p.en{font-size:15px;color:#5d463d}
@@ -100,6 +116,8 @@ svg{display:block}
 #ped{position:absolute;right:calc(18px + var(--pr));bottom:calc(26px + var(--pb));display:flex;gap:12px;align-items:flex-end}
 #ped button{width:72px;height:86px;border-radius:16px;background:var(--gold);font-weight:800;pointer-events:auto;touch-action:none;font-size:15px;line-height:1.2;padding:4px}#ped button:first-child{background:var(--cream);height:72px}
 .touch #mini{width:112px;height:112px;left:calc(12px + var(--pl));bottom:auto;top:calc(68px + var(--pt))}.touch #road{left:calc(24px + var(--pl));bottom:auto;top:calc(192px + var(--pt));max-width:60vw;font-size:14px}.touch #speed{bottom:calc(164px + var(--pb));padding:4px 12px 6px}.touch #speed b{font-size:28px}.touch #modes{bottom:calc(8px + var(--pb));gap:2px;padding:4px}.touch #modes button{width:48px;height:44px}.touch #modes button svg{width:34px;height:22px}.touch #modes small{display:none}.touch #site{left:calc(136px + var(--pl));top:calc(68px + var(--pt));width:min(330px,calc(100vw - 148px - var(--pl) - var(--pr)));padding:10px 14px;max-height:calc(100vh - 330px);overflow:auto;z-index:2}.touch #site h2{font-size:18px;padding-right:22px}.touch #site:not(.open) p~p{display:none}.touch #site:not(.open)::after{content:"තව බලන්න · More";display:block;margin-top:4px;font-size:14px;font-weight:800;color:var(--red);text-decoration:underline}.touch #site.open{left:calc(12px + var(--pl));width:min(480px,calc(100vw - 24px))}.touch #prompt{bottom:calc(190px + var(--pb))}.touch #prompt kbd{display:none}.touch #stick{bottom:calc(66px + var(--pb));width:124px;height:124px}.touch #ped{bottom:calc(66px + var(--pb))}.touch #toast{top:calc(226px + var(--pt))}.touch #keys{display:none}
+.touch #job{left:calc(136px + var(--pl));top:calc(68px + var(--pt));transform:none;width:min(360px,calc(100vw - 148px - var(--pl) - var(--pr)));padding:8px 40px 9px 12px}.touch #job b{font-size:15px}.touch #job span{font-size:13px;padding:1px 7px}.touch.jobon #toast{top:calc(236px + var(--pt))}.touch #site:not([hidden])~#job{display:none}
+@media(max-width:480px){#top{gap:4px;right:calc(8px + var(--pr))}#top button{padding:8px 9px;min-width:44px;font-size:15px}#jobs li{grid-template-columns:44px minmax(0,1fr)}#jobs .go{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}#jobs .go button{margin-left:auto}}
 @media(max-width:820px){#band{grid-template-columns:minmax(0,1fr)}#pick{gap:5px}#pick button{font-size:13px;padding:8px 2px}#pick button small{display:none}#pick button svg{height:32px}#go{padding:10px}#title{border-radius:0 0 60px 0;padding-right:44px}#title p{font-size:16px}#map{grid-template-columns:minmax(0,1fr);grid-template-rows:46% minmax(0,1fr)}#modes button{width:50px}#road{max-width:40vw}}
 @media(max-width:820px) and (min-height:500px){body:not(.touch) #modes{bottom:calc(218px + var(--pb))}body:not(.touch) #prompt{bottom:calc(290px + var(--pb))}body:not(.touch) #site{top:calc(72px + var(--pt));z-index:2}body:not(.touch) #toast{top:calc(226px + var(--pt))}body:not(.touch) #site:not(.open) p~p{display:none}body:not(.touch) #site:not(.open)::after{content:"තව බලන්න · More";display:block;margin-top:4px;font-size:14px;font-weight:800;color:var(--red);text-decoration:underline}}
 @media(max-height:480px){#title{padding-top:12px;padding-bottom:12px}#title h1{font-size:26px}#title p{font-size:14px}#band{padding-block:8px}#opt{display:none}.touch #toast{top:calc(70px + var(--pt));left:auto;right:calc(100px + var(--pr));transform:none;max-width:260px}.touch #site{max-height:calc(100vh - 80px)}.touch #road{top:auto;bottom:calc(200px + var(--pb))}}
@@ -116,16 +134,19 @@ svg{display:block}
 <div id="hud" hidden>
   <canvas id="mini" width="380" height="380" role="button" aria-label="සිතියම"></canvas><div id="road"></div>
   <div id="speed"><b>0</b><small>km/h</small></div><div id="modes"></div>
-  <div id="top"><button id="clock" title="වෙලාව · Time (T)">8:30</button><button id="mapb" title="Map (M)">සිතියම</button><button id="snd" title="Sound (N)">සද්දේ</button><button id="helpb" title="Help">?</button></div>
+  <div id="top"><button id="jobb" title="මිෂන් · Missions (J)">මිෂන්</button><button id="clock" title="වෙලාව · Time (T)">8:30</button><button id="mapb" title="Map (M)">සිතියම</button><button id="snd" title="Sound (N)">සද්දේ</button><button id="helpb" title="Help">?</button></div>
   <div id="toast" hidden></div><button id="prompt" hidden></button>
   <section id="site" class="card" hidden></section>
+  <section id="job" class="card" hidden><p></p><button aria-label="නවත්තන්න · Stop">×</button></section><div id="count" hidden></div>
   <div id="touch" hidden><div id="stick"><i></i></div><div id="ped"><button id="pb">බ්‍රේක්</button><button id="pg">යන්න</button></div></div>
 </div>
 <section id="talk" class="card" hidden></section>
 <section id="map" hidden><canvas></canvas><div id="side"></div><button id="x">වහන්න · Close</button></section>
+<section id="jobs" hidden aria-label="මිෂන්"></section>
 <section id="help" hidden><button id="x2">වහන්න · Close</button>
   <h2>කොහොමද යන්නේ</h2><div id="keys"></div>
   <h3>Phone එකේ</h3><p>වම් පැත්තේ රවුමෙන් හරවන්න, දකුණු පැත්තෙන් යන්න සහ බ්‍රේක් කරන්න. වටපිට බලන්න තිරය ඇදගෙන යන්න.</p>
+  <h3>මිෂන් · Missions</h3><p>උඩ තියෙන “මිෂන්” බොත්තම (keyboard එකේ J) ඔබලා 7න් එකක් තෝරන්න. මගියෝ සහ පාර්සල් හිතලුවක්; ඒ කඩ සහ හෝටල් මේ game එකට සම්බන්ධ නෑ. Press the Missions button or J and pick one of seven. The passengers and parcels are made up, and the shops and hotels named have no link with this game.</p>
   <h3>ඇත්තද? · What is accurate</h3>
   <ul><li>පාරවල්, ගොඩනැගිලි පිහිටීම සහ හැඩය, ගඟ සහ දුම්රිය මාර්ගය OpenStreetMap සහ Overture දත්ත වලින්. Roads, building outlines, river and railway come from open map data.</li>
 <li>කඩ සහ හෝටල් නම් හිතලා දාපු ඒවා නෙමෙයි: ඒ දත්තවල තියෙන නම්, ඒ ගොඩනැගිල්ලේම. අකුරු නැති පුවරු කියන්නේ නම දන්නේ නැති කඩ. කඩ වෙනස් වෙලා තියෙන්න පුළුවන්. Shop and hotel names are taken from that data and put on the building they belong to. A board without letters means the name is not known. Some shops may have changed since.</li>

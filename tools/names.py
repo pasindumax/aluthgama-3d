@@ -2,7 +2,7 @@
 """Works out which real building carries which real name. Sources: OpenStreetMap (named building outlines, then named points) and Overture places.
 Result: a list of boards (building id, name, category, x, z, source). A name is used only when its pin lies in or right beside a building."""
 import json, math, re, os, collections
-from review import dropped, NEW, MOVE, SKIPCAT, SI, kind
+from review import dropped, ADD, NEW, MOVE, SKIPCAT, SI, kind
 RAW = os.path.dirname(os.path.abspath(__file__)) + '/raw/'
 KX, KZ = math.cos(math.radians(6.434)) * 111320, 110574
 ll = lambda la, lo: ((lo - 80) * KX, (6.434 - la) * KZ)
@@ -55,7 +55,7 @@ def overture(minc=.5):
     for r in P: at[round(r['bbox']['xmin'], 5), round(r['bbox']['ymin'], 5)] += 1
     for r in P:
         n = (r.get('names') or {}).get('primary') or ''; cat = r.get('basic_category') or ''
-        if r['confidence'] < minc or at[round(r['bbox']['xmin'], 5), round(r['bbox']['ymin'], 5)] > 2: continue
+        if (r['confidence'] < minc and clean(n) not in ADD) or at[round(r['bbox']['xmin'], 5), round(r['bbox']['ymin'], 5)] > 2: continue
         x, z = ll(r['bbox']['ymin'], r['bbox']['xmin']); yield dict(n=clean(n), si=None, cat=cat, x=x, z=z, way=None, src='ov', area=False, conf=round(r['confidence'], 2), addr=((r.get('addresses') or [{}])[0].get('freeform') or ''))
 def assign(items, public=()):
     """items: (id, polygon) of ordinary buildings → boards. public: schools, banks, police …: a pin that is only beside one of these belongs to the next building"""
@@ -70,7 +70,7 @@ def assign(items, public=()):
         way = MOVE.get(n) or r['way']
         if way in B.g: hit = (0, way)
         else:
-            c = [q for q in B.near(r['x'], r['z'], 14 if r['src'] == 'osm' else 9) if q[0] == 0 or r['src'] == 'osm' or q[1] not in public]; hit = c[0] if c else None
+            c = [q for q in B.near(r['x'], r['z'], 14 if r['src'] == 'osm' else 16 if r['n'] in ADD else 9) if q[0] == 0 or r['src'] == 'osm' or q[1] not in public]; hit = c[0] if c else None
         if not hit: continue
         seen[k].append((r['x'], r['z'])); out.append(dict(r, n=n, si=si, kind=kind(n, r['cat']), b=hit[1], d=round(hit[0], 1)))
     return out
