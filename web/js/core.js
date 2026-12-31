@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 export { THREE };
 export const G = { t: 0, dt: 0, night: 0, wind: { value: 0 }, time: { value: 0 }, nightU: { value: 0 }, quality: 2, view: 1500 };  // live game state
+export const OWN = /^SL Build/;                         // the owner's own shop, shown in its own colour
 export const M = {};                                   // map data
 export const clamp = (v, a, b) => v < a ? a : v > b ? b : v, lerp = (a, b, t) => a + (b - a) * t, ss = (a, b, v) => { v = clamp((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); };
 export const damp = (a, b, k, dt) => lerp(a, b, 1 - Math.exp(-k * dt)), angD = (a, b) => { let d = (b - a) % 6.283185307; if (d > Math.PI) d -= 6.283185307; if (d < -Math.PI) d += 6.283185307; return d; };

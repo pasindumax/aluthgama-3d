@@ -44,8 +44,9 @@ export const INFO = {
   cinema: { si: 'නිව් ලිබර්ටි සිනමා ශාලාව', en: 'New Liberty cinema, Mathugama Road', look: 'photo', a: ['මතුගම පාරේ රතු සහ කහ පාට සිනමා ශාලාව. ඉස්සරහ එළවළු විකුණනවා.', 'The red and yellow cinema on Mathugama Road, with vegetable sellers in front.'] },
   singharaja: { si: 'සිංහරාජ බේකරිය සහ ආපනශාලාව', en: 'Singharaja Bakery & Restaurant', look: 'photo', a: ['ගාලු පාරේ කළුවාමෝදර පැත්තේ, සිංහයාගේ චිත්‍රයක් තියෙන කෑම කඩේ.', 'The restaurant on Galle Road at Kaluwamodara with a lion painted on its gable.'] },
   zahira: { si: 'සහිරා විද්‍යාලය', en: 'Zahira College, Dharga Town', look: 'photo', a: ['1954 දී හදපු ප්‍රධාන ගොඩනැගිල්ල: තට්ටු දෙකේම ආරුක්කු පේළි සහ ඉස්සරහ ක්‍රීඩා පිටිය.', 'The main block of 1954: arcades on both floors, with the playing field in front.'] },
+  slbuild: { si: 'SL Build LK 3D Printing', en: '3D printing shop, near Galle Road', look: 'map', a: ['ගාලු පාරෙන් මීටර් 60ක් විතර ඇතුළට තියෙන 3D printing කඩේ.', 'The 3D printing shop, about 60 m in from Galle Road.'] },
   busstand: { si: 'අලුත්ගම මධ්‍යම බස් නැවතුම්පළ', en: 'Aluthgama Central Bus Stand', look: 'style', a: ['ගාලු පාර අයිනේ, දුම්රිය ස්ථානය ළඟ.', 'On Galle Road, close to the railway station.'] } };
-export const KIND = { buddhist: ['පන්සල', '#f2a71b'], muslim: ['මුස්ලිම් පල්ලිය', '#1f9a5b'], christian: ['ක්‍රිස්තියානි පල්ලිය', '#3f7fd0'], hindu: ['කෝවිල', '#d8452e'], place: ['නගරය', '#8a6a55'] };
+export const KIND = { buddhist: ['පන්සල', '#f2a71b'], muslim: ['මුස්ලිම් පල්ලිය', '#1f9a5b'], christian: ['ක්‍රිස්තියානි පල්ලිය', '#3f7fd0'], hindu: ['කෝවිල', '#d8452e'], place: ['නගරය', '#8a6a55'], own: ['3D Printing', '#7b2fd0'] };
 export const TALK = {
   monk: [['තෙරුවන් සරණයි! පන්සලට ආපු එක හොඳයි. හිමින් වැඳලා, බෝධිය ළඟින් වාඩි වෙලා ඉන්න.', 'Blessings of the Triple Gem. Good that you came. Worship calmly, then sit a while near the Bo tree.'], ['බිතුසිතුවම්වල තියෙන්නේ ජාතක කතා. හැම එකකම පාඩමක් තියෙනවා.', 'The wall paintings tell the Jataka stories. Each one has a lesson.']],
   flower: [['මල් වට්ටියක් ගන්න! නෙළුම්, අරලිය, සමන් පිච්ච, හැම එකක්ම අද උදේ කඩපුවා.', 'Take a tray of flowers! Lotus, frangipani, jasmine, all picked this morning.']],

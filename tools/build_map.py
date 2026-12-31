@@ -234,7 +234,7 @@ found = {}
 for r in shopnames.assign([(b['id'], b['g'] + [b['g'][0]]) for b in B], public): found.setdefault(r['b'], []).append(r)
 signs, sidx, boards = [], {}, []
 # without a known name a road-side building counts as a shop only where named shops stand close by; elsewhere most are homes
-shopat = [b['c'] for b in B if any(q['kind'] not in (7, 8) for q in found.get(b['id'], []))]; SA = np.array(shopat)
+shopat = [b['c'] for b in B if any(q['kind'] not in (7, 8) and 'own' not in q for q in found.get(b['id'], []))]; SA = np.array(shopat)
 def busy(x, z): return np.hypot(SA[:, 0] - x, SA[:, 1] - z).min() < 65
 # type: 0 house 1 shop 2 commercial/apartment 3 hotel 4 shed 5 long hall (school, factory) 6 plain temple/monastery house
 buf = bytearray(); cnt = {}
@@ -251,6 +251,7 @@ for i, b in enumerate(B):
     else: k = 0
     lv = t.get('building:levels'); lv = int(lv) if lv and lv.isdigit() and lv != '0' else None
     if not lv: lv = {0: 1 if (A < 90 or r1 < .55) else 2, 1: 1 if r1 < .22 else (2 if r1 < .8 else 3), 2: 2 + (r1 > .45) + (r1 > .85), 3: 2 + (A > 300) + (r1 > .6), 4: 1, 5: 1 + (r1 > .72)}[k]
+    if any('own' in q for q in nam): lv = 1   # its real height is not known yet
     # roof: 0 flat+parapet 1 hip tiles 2 gable tiles 3 gable sheet 4 lean-to sheet
     if fill < .7: rf = 0 if k in (1, 2, 3) or lv > 2 else (1 if fill > .6 else 0)
     elif k == 0: rf = 1 if r2 < .5 else 2 if r2 < .76 else 3 if r2 < .93 else 0
@@ -267,6 +268,7 @@ for i, b in enumerate(B):
         if L < 2.5: continue
         mx, mz = (p[0] + q[0]) / 2, (p[1] + q[1]) / 2; nx, nz = (q[1] - p[1]) / L, -(q[0] - p[0]) / L
         v = min(((s if (smp(dmain, mx + nx * s, mz + nz * s) < 3 if dmn < 25 else smp(road, mx + nx * s, mz + nz * s)) else 99) for s in (3, 6, 9, 13, 18)), default=99) - min(L, 12) * .12
+        if any('own' in m for m in nam): v = smp(dmain, mx + nx * 8, mz + nz * 8) - min(L, 12)   # no road close by: the long side towards the main road
         if v < best: best, fr = v, j
     nv = min(len(g), 40); g = g[:nv]; cnt[(k, rf)] = cnt.get((k, rf), 0) + 1
     buf += struct.pack('<BBBBBBhhhhhH', k, lv, rf, int(r1 * 255), fr if fr < nv else 0, nv, -1, round(cx * 5), round(cz * 5), round(b['o'][2] * 10000), 0, 0)

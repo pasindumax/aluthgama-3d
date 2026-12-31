@@ -1,7 +1,7 @@
 // Town landmarks and the smaller temples. Position and size come from the map outlines; cinema, shop complex, Singharaja, Zahira College and the market follow photographs (credits on the help page).
-import { M, SURF, heightAt, addPost, rng, lerp } from './core.js';
+import { M, OWN, SURF, heightAt, addPost, rng, lerp } from './core.js';
 import { PLAIN, GLOW, METAL, fac, col } from './build.js';
-import { cv, pic, spot, site, light, panel, mir, face, roadFace, sign3, imageHouse, stupa, boMaluwa, flagPole, buddha, lotus } from './sacred.js';
+import { SITES, cv, pic, spot, site, light, panel, mir, face, roadFace, sign3, imageHouse, stupa, boMaluwa, flagPole, buddha, lotus } from './sacred.js';
 const TAU = Math.PI * 2, WHITE = '#f6f3ea';
 const on = (g, q, ry, f) => { g.push(q.x, heightAt(q.x, q.z), q.z, ry); f(); g.pop(); }, ahead = (q, ry, d, s = 0) => [q.x + Math.sin(ry) * d + Math.cos(ry) * s, q.z + Math.cos(ry) * d - Math.sin(ry) * s];
 const post = (g, x, z, r) => { const p = g.world(x, 0, z); addPost(p.x, p.z, r, p.y - 1, p.y + 4); };
@@ -83,4 +83,10 @@ let grid; function clear(x, z, r) { // no ordinary building and no road within r
 }
 // roadside Buddha in a small glass house
 const shrine = k => (g, H) => { const q = H[k], ry = roadFace({ ...q, a: 0 }); on(g, q, ry, () => { g.box(0, -.8, 0, 3.4, 1.3, 3.4, '#e9e2d0', SURF.plaster); g.box(0, .5, 0, 2.6, .5, 2.6, WHITE); g.solid(0, 0, 3.4, 3.4, -1, 3); for (const a of [-1, 1]) for (const b of [-1, 1]) g.box(a * 1.15, 1, b * 1.15, .16, 2.3, .16, '#d9a62e'); lotus(g, 1, .7, .5, .26, 12, '#e88aa0', '#c94f6c'); buddha(g, 0, 1.24, 0, 1.45, 'dhyana', { skin: '#f0e2b4' }); g.box(0, 3.3, 0, 3, .2, 3, WHITE); g.lathe(0, 0, [[1.5, 3.5], [1.1, 3.9], [.5, 4.3], [.16, 4.6], [.12, 5], [0, 5.4]], 8, '#f3e6c0', PLAIN, true); g.box(0, .5, 1.9, 1.8, .5, .5, '#8c6a48', SURF.wood); light(g, 0, 2.9, 1.2, '#ffe2a8', 14, { r: 10 }); spot(g, .3, 0, 3.4, Math.PI, { kind: 'saree', white: 1, pose: 5 }); }); g.push(q.x, heightAt(q.x, q.z), q.z); site(k, g, 0, 0, 8, { kind: 'buddhist', look: ahead(q, ry, 7) }); g.pop(); };
+// the owner's own shop: an ordinary building with its own colour on the map
+export function ownShop(town) {
+  const n = M.signs.findIndex(q => OWN.test(q[0])), i = M.boards.find(q => q[1] === n)?.[0]; if (n < 0 || i === undefined) return; let b; for (const t of town.tiles.values()) b ||= t.b.find(q => q.id === i);
+  const p = b.p, j = b.fr * 2, k = (j + 2) % p.length, dx = p[k] - p[j], dz = p[k + 1] - p[j + 1], L = Math.hypot(dx, dz), x = (p[j] + p[k]) / 2, z = (p[j + 1] + p[k + 1]) / 2;
+  SITES.unshift({ id: 'slbuild', kind: 'own', x: b.x, y: heightAt(b.x, b.z), z: b.z, r: 10, mark: 1, near: 1, look: [x + dz / L * 9, z - dx / L * 9], face: [x, z] });
+}
 export const PLACES = [[cinema, 1100], [complex, 1100], [market, 1100], [singharaja, 1100], [zahira, 1300], [busStand, 1000], [fuel('ioc', 'Lanka IOC'), 1e9], [fuel('ioc_dharga', 'Lanka IOC'), 1e9], [fuel('ceypetco', 'Ceypetco'), 1e9], [tower, 1e9], ...['jeelani', 'galleroad', 'welepansala', 'gangarama', 'buddhasiri', 'kalawila', 'padagoda', 'sumanarama', 'bentotasouth', 'matugama', 'welfare'].map(k => [temple(k), 800]), ...[1, 2, 3, 4].map(i => [shrine('shrine' + i), 600])];

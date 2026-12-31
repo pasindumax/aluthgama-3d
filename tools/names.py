@@ -2,7 +2,7 @@
 """Works out which real building carries which real name. Sources: OpenStreetMap (named building outlines, then named points) and Overture places.
 Result: a list of boards (building id, name, category, x, z, source). A name is used only when its pin lies in or right beside a building."""
 import json, math, re, os, collections
-from review import dropped, ADD, NEW, MOVE, SKIPCAT, SI, kind
+from review import dropped, OWN, ADD, NEW, MOVE, SKIPCAT, SI, kind
 RAW = os.path.dirname(os.path.abspath(__file__)) + '/raw/'
 KX, KZ = math.cos(math.radians(6.434)) * 111320, 110574
 ll = lambda la, lo: ((lo - 80) * KX, (6.434 - la) * KZ)
@@ -50,6 +50,8 @@ def osm():
         if not cat or cat in SKIP or t.get('religion'): continue
         c = centre(e)
         if c: yield dict(n=clean(n), si=t.get('name:si'), cat=cat, x=c[0], z=c[1], way=e['id'] if e['type'] == 'way' and 'building' in t else None, src='osm', area=e['type'] != 'node', addr=(t.get('addr:housenumber') or '') + ' ' + (t.get('addr:street') or ''))
+def own():
+    for n, la, lo, cat in OWN: x, z = ll(la, lo); yield dict(n=n, si=None, cat=cat, x=x, z=z, way=None, src='osm', area=True, addr='', own=1)
 def overture(minc=.5):
     P = load('places.json'); at = collections.Counter()
     for r in P: at[round(r['bbox']['xmin'], 5), round(r['bbox']['ymin'], 5)] += 1
@@ -60,10 +62,10 @@ def overture(minc=.5):
 def assign(items, public=()):
     """items: (id, polygon) of ordinary buildings → boards. public: schools, banks, police …: a pin that is only beside one of these belongs to the next building"""
     B = Buildings(items); out, seen = [], collections.defaultdict(list)
-    for r in sorted([*osm(), *overture()], key=lambda r: (r['src'] == 'ov', not r['way'], -r.get('conf', 1))):
+    for r in sorted([*own(), *osm(), *overture()], key=lambda r: (r['src'] == 'ov', not r['way'], -r.get('conf', 1))):
         n = r['n']
         if r['cat'] in SKIPCAT or r['cat'].endswith('place_of_worship') or dropped(n, r['x'], r['z']): continue
-        fixed = n in NEW; n, _, si = NEW.get(n, n).partition(' | '); si = si or SI.get(n) or r['si'] or ''
+        fixed = n in NEW or 'own' in r; n, _, si = NEW.get(n, n).partition(' | '); si = si or SI.get(n) or r['si'] or ''
         if not fixed and (not 3 <= len(n) <= 40 or BAD.search(n) or FOREIGN.search(n)): continue
         k = norm(n) or n
         if any(math.dist((r['x'], r['z']), q) < 450 for q in seen[k]): continue

@@ -272,6 +272,8 @@ Sriyan Jewellers
 Kalana Shopping Center
 """.strip().split('\n'))
 MOVE = {n: 148323209 for n in ('RoofVo Restaurant & Lounge Bar', 'Hometown Brands Warehouse', 'Nebula Supermarket', 'Thumbelina apartments')}   # address 88 Mathugama Road = the Nebula building
+# places the owner gave by hand: name, latitude, longitude, kind of business
+OWN = [('SL Build LK 3D Printing', 6.440926, 79.992662, 'printing_service')]
 SKIPCAT = {'religious_organization', 'geographic_entities', 'beach', 'historic_site', 'river', 'information', 'train_station', 'lighthouse', 'animal_attraction', 'bus_station', 'fuel', 'gas_station', 'marketplace_'}
 SI = {'Bank of Ceylon': 'ලංකා බැංකුව', "People's Bank": 'මහජන බැංකුව', 'National Savings Bank': 'ජාතික ඉතිරිකිරීමේ බැංකුව', 'Commercial Bank of Ceylon': 'කොමර්ෂල් බැංකුව', 'Sampath Bank': 'සම්පත් බැංකුව', 'Aluthgama Police Station': 'පොලිසිය · අලුත්ගම', 'Bentota Police': 'පොලිසිය · බෙන්තොට',
       'Aluthgama Post Office': 'තැපැල් කාර්යාලය · අලුත්ගම', 'Moragalla Post Office': 'තැපැල් කාර්යාලය', 'Aluthgama Hospital': 'රෝහල · අලුත්ගම', 'Bentota Hospital': 'රෝහල · බෙන්තොට', 'Dharga Town Base Hospital': 'රෝහල · දර්ගා නගරය', 'Lanka Sathosa': 'ලංකා සතොස', 'Bentota Pradeshiya Sabha': 'බෙන්තොට ප්‍රාදේශීය සභාව',
